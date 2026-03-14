@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Tic Tac Toe</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:linear-gradient(135deg,#4e73df,#1cc88a);
+color:white;
+}
+
+h1{
+margin-top:20px;
+}
+
+.scoreboard{
+margin-top:10px;
+font-size:20px;
+}
+
+.game-container{
+display:flex;
+justify-content:center;
+margin-top:30px;
+}
+
+.board{
+display:grid;
+grid-template-columns:repeat(3,110px);
+gap:6px;
+}
+
+.cell{
+height:110px;
+width:110px;
+background:white;
+color:black;
+font-size:45px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:12px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.cell:hover{
+background:#f2f2f2;
+}
+
+.win{
+background:#ffcc00;
+color:black;
+}
+
+#status{
+margin-top:20px;
+font-size:22px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:5px;
+background:#ffcc00;
+cursor:pointer;
+}
+
+button:hover{
+background:#ffaa00;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Tic Tac Toe</h1>
+
+<div class="scoreboard">
+Player X : <span id="scoreX">0</span> |
+Player O : <span id="scoreO">0</span>
+</div>
+
+<div class="game-container">
+<div class="board">
+
+<div class="cell" data-index="0"></div>
+<div class="cell" data-index="1"></div>
+<div class="cell" data-index="2"></div>
+<div class="cell" data-index="3"></div>
+<div class="cell" data-index="4"></div>
+<div class="cell" data-index="5"></div>
+<div class="cell" data-index="6"></div>
+<div class="cell" data-index="7"></div>
+<div class="cell" data-index="8"></div>
+
+</div>
+</div>
+
+<div id="status">Player X Turn</div>
+
+<button onclick="restartGame()">Restart Game</button>
+
+<script>
+
+let board=["","","","","","","","",""];
+let currentPlayer="X";
+let gameActive=true;
+
+let scoreX=0;
+let scoreO=0;
+
+const cells=document.querySelectorAll(".cell");
+const statusText=document.getElementById("status");
+
+const scoreXText=document.getElementById("scoreX");
+const scoreOText=document.getElementById("scoreO");
+
+const winConditions=[
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+];
+
+cells.forEach(cell=>{
+cell.addEventListener("click",cellClick);
+});
+
+function cellClick(){
+
+let index=this.getAttribute("data-index");
+
+if(board[index]!="" || !gameActive) return;
+
+board[index]=currentPlayer;
+this.textContent=currentPlayer;
+
+checkWinner();
+}
+
+function checkWinner(){
+
+for(let condition of winConditions){
+
+let a=condition[0];
+let b=condition[1];
+let c=condition[2];
+
+if(board[a] && board[a]==board[b] && board[a]==board[c]){
+
+cells[a].classList.add("win");
+cells[b].classList.add("win");
+cells[c].classList.add("win");
+
+statusText.textContent="Player "+currentPlayer+" Wins!";
+gameActive=false;
+
+if(currentPlayer=="X"){
+scoreX++;
+scoreXText.textContent=scoreX;
+}
+else{
+scoreO++;
+scoreOText.textContent=scoreO;
+}
+
+return;
+}
+}
+
+if(!board.includes("")){
+statusText.textContent="Game Draw!";
+gameActive=false;
+return;
+}
+
+currentPlayer=currentPlayer==="X"?"O":"X";
+statusText.textContent="Player "+currentPlayer+" Turn";
+
+}
+
+function restartGame(){
+
+board=["","","","","","","","",""];
+gameActive=true;
+currentPlayer="X";
+
+cells.forEach(cell=>{
+cell.textContent="";
+cell.classList.remove("win");
+});
+
+statusText.textContent="Player X Turn";
+
+}
+
+</script>
+
+</body>
+</html>
